@@ -1,39 +1,33 @@
-import { useEffect, useRef } from "react";
-import * as PIXI from "pixi.js";
-import { GameEngine } from "../game/engine";
+import { Application } from "pixi.js";
+import { start } from "../game/engine";
+import type { Story } from "../data/projects";
 
-export function GameCanvas({ onReady }: { onReady?: () => void }) {
-  const divRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const container = divRef.current;
-    if (!container) return;
-
-    const app = new PIXI.Application({
-      backgroundColor: "#1e3a0e",
-      antialias: true,
-      resizeTo: window,
-      autoDensity: true,
-      resolution: window.devicePixelRatio ?? 1,
-    });
-
-    container.appendChild(app.view as HTMLCanvasElement);
-    const engine = new GameEngine(app);
-    onReady?.();
-
-    return () => {
-      engine.destroy();
-      try {
-        container.removeChild(app.view as HTMLCanvasElement);
-      } catch (_) {}
-      app.destroy(true);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={divRef}
-      style={{ position: "absolute", inset: 0, overflow: "hidden" }}
-    />
-  );
+export function mount(host: HTMLElement, story: Story | undefined, fail: () => void) {
+  const app = new Application({
+    resizeTo: host,
+    autoDensity: true,
+    resolution: Math.min(devicePixelRatio || 1, 2),
+    backgroundColor: "#1e3a0e",
+  });
+  const canvas = app.view as HTMLCanvasElement;
+  let stop: (() => void) | undefined;
+  const destroy = () => {
+    canvas.removeEventListener("webglcontextlost", fail);
+    try {
+      stop?.();
+      app.destroy(true, { children: true });
+    } finally {
+      canvas.remove();
+    }
+  };
+  try {
+    host.appendChild(canvas);
+    canvas.addEventListener("webglcontextlost", fail);
+    stop = start(app,canvas,story);
+    app.render();
+    return destroy;
+  } catch (error) {
+    destroy();
+    throw error;
+  }
 }

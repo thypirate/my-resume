@@ -6,11 +6,11 @@ import { existsSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { education } from "../src/data/education.ts";
 import { experience } from "../src/data/experience.ts";
-import { projects } from "../src/data/projects.ts";
-import { skills } from "../src/data/skills.ts";
+import { projects, github } from "../src/data/projects.ts";
+import { profile } from "../src/data/profile.ts";
+import { interests, skills } from "../src/data/skills.ts";
 
 const SITE = "https://thypirate.github.io/my-resume/";
-const GITHUB = "https://github.com/thypirate";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -24,64 +24,71 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ricardo Barros — Résumé</title>
 <style>
-  body { font: 10.5pt/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #111; max-width: 780px; margin: 24px auto; padding: 0 16px; }
-  h1 { font-size: 20pt; margin: 0; }
-  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #999; padding-bottom: 2px; margin: 18px 0 8px; }
-  h3 { font-size: 10.5pt; margin: 0; }
-  p { margin: 2px 0 0; }
-  a { color: #0a4fa3; }
-  .contact, .meta, .tech { color: #444; }
+  body { font: 11pt/1.45 system-ui, sans-serif; color: #172f36; max-width: 780px; margin: 24px auto; padding: 0 16px; }
+  h1, h3, ul { margin: 0; }
+  h1 { font-size: 21pt; line-height: 1.15; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .07em; color: #00645d; border-bottom: 1px solid #aac3bf; padding-bottom: 3px; margin: 18px 0 9px; break-after: avoid; }
+  h3 { font-size: 11pt; }
+  p { margin: 3px 0; }
+  a { color: #005562; text-underline-offset: 2px; }
+  .meta, .tech { color: #42565a; }
   .tech { font-size: 9.5pt; }
-  .entry { margin-bottom: 10px; break-inside: avoid; }
-  .row { display: flex; justify-content: space-between; gap: 12px; }
-  ul { margin: 0; padding-left: 18px; }
-  @page { margin: 14mm; }
-  @media print { body { margin: 0; padding: 0; } }
+  .entry { margin-bottom: 13px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 10px; }
+  ul { padding-left: 18px; }
+  .skills { padding: 0; list-style: none; }
+  .skills li { margin-bottom: 3px; }
+  .project h3 { display: inline; }
+  .project .tech { overflow-wrap: anywhere; }
+  @page { size: A4; margin: 14mm 15mm; }
+  @media print {
+    body { margin: 0; padding: 0; font: 10pt/1.32 Arial, sans-serif; }
+    h2 { margin: 13px 0 7px; }
+    .entry { margin-bottom: 10px; }
+    .tech { font-size: 9pt; }
+    .entry li { margin-bottom: 2px; }
+    .project { margin-bottom: 7px; }
+    .project p { margin: 1px 0; }
+    #education { break-before: page; margin-top: 0; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Ricardo Barros</h1>
-  <p>Software Developer — 5+ years building reliable, high-performance web applications.</p>
-  <p class="contact">${link(SITE, "Interactive résumé")} · ${link(GITHUB)}</p>
+  <p><strong>${esc(profile.title)}</strong> · ${esc(profile.location)}</p>
+  <p>${link("mailto:" + profile.email, profile.email)} · ${link(github)} · ${link(SITE, "Interactive résumé")}</p>
+  <p>${esc(profile.summary)}</p>
 </header>
-
-<h2>Experience</h2>
-${experience
-  .map(
-    (e) => `<div class="entry">
-  <div class="row"><h3>${esc(e.role)} — ${esc(e.company)}</h3><span class="meta">${esc(e.period)}</span></div>
-  <p>${esc(e.description)}</p>
+<h2>Work experience</h2>
+${experience.map(e => `<article class="entry">
+  <div class="row"><h3>${esc(e.role)} — ${esc(e.company)}</h3><strong>${esc(e.period)}</strong></div>
+${e.location ? `<p class="meta">${esc(e.location)}</p>` : ""}
+  <ul>${e.highlights.map(item => "<li>" + esc(item) + "</li>").join("")}</ul>
   <p class="tech">${esc(e.tech.join(", "))}</p>
-</div>`,
-  )
-  .join("\n")}
+</article>`).join("\n")}
 
-<h2>Projects</h2>
-${projects
-  .map(
-    (p) => `<div class="entry">
-  <h3>${esc(p.name)}</h3>
-  <p>${esc(p.description)}</p>
-  <p class="tech">${esc(p.tech.join(", "))}${p.url ? ` · ${link(p.url)}` : ""}${p.repo ? ` · ${link(p.repo)}` : ""}</p>
-</div>`,
-  )
-  .join("\n")}
+<h2>Interests</h2>
+<p>${esc(interests.join(" · "))}</p>
 
-<h2>Education</h2>
-${education
-  .map(
-    (e) => `<div class="entry">
-  <div class="row"><h3>${esc(e.degree)} in ${esc(e.field)} — ${esc(e.institution)}</h3><span class="meta">${esc(e.period)}</span></div>
-  <p class="meta">${esc(e.highlights.join(", "))}</p>
-</div>`,
-  )
-  .join("\n")}
+<h2 id="education">Education</h2>
+${education.map(e => `<article class="entry">
+  <div class="row"><h3>${esc(e.degree)}</h3><strong>${esc(e.period)}</strong></div>
+  <p class="meta">${esc(e.institution)} · ${esc(e.location)}</p>
+</article>`).join("\n")}
 
 <h2>Skills</h2>
-<ul>
-${skills.map((g) => `  <li><strong>${esc(g.category)}:</strong> ${esc(g.items.join(", "))}</li>`).join("\n")}
+<ul class="skills">
+${skills.map(g => `  <li><strong>${esc(g.category)}</strong> · ${esc(g.items.join(", "))}</li>`).join("\n")}
 </ul>
+
+<h2>Selected projects</h2>
+${projects.map(p => `<article class="entry project">
+  <h3>${esc(p.name)}</h3>
+  <span class="tech">· ${esc(p.tech.join(", "))}${p.links.map(([label, url]) => " · " + link(url, label)).join("")}</span>
+  <p>${esc(p.description)}</p>
+</article>`).join("\n")}
+
 </body>
 </html>
 `;

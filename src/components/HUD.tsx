@@ -1,56 +1,32 @@
 import { useStore } from "../store";
+import { ZONES } from "../game/zones";
+import { featured, type Story } from "../data/projects";
 
-const ZONE_COLOR: Record<string, string> = {
-  experience: "#f59e0b",
-  education: "#6366f1",
-  skills: "#10b981",
-  projects: "#ec4899",
-};
-
-export function HUD() {
-  const nearZone = useStore((s) => s.nearZone);
-  const isOverlayOpen = useStore((s) => s.isOverlayOpen);
-
-  if (isOverlayOpen) return null;
-
-  return (
-    <>
-      <a
-        className="hud-resume"
-        href={`${import.meta.env.BASE_URL}resume.pdf`}
-        target="_blank"
-        rel="noopener"
-      >
-        Résumé (PDF) ↗
-      </a>
-      <div className="hud" aria-hidden="true">
-        <div className="hud-controls">
-          <span className="hud-key">WASD</span>
-          <span className="hud-sep">or</span>
-          <span className="hud-key">Arrow Keys</span>
-          <span className="hud-label">to move</span>
-          {nearZone && (
-            <>
-              <span className="hud-div" />
-              <span className="hud-key" style={{ color: ZONE_COLOR[nearZone] }}>
-                E
-              </span>
-              <span className="hud-label">to explore</span>
-            </>
-          )}
-        </div>
-
-        {nearZone && (
-          <div
-            className="hud-zone-badge"
-            style={{
-              borderColor: ZONE_COLOR[nearZone],
-            }}
-          >
-            {nearZone.charAt(0).toUpperCase() + nearZone.slice(1)}
-          </div>
-        )}
-      </div>
-    </>
-  );
+export function HUD({story}: {story?: Story}) {
+  const {nearZone, openZone} = useStore();
+  const zone = ZONES.find(z => z.id === nearZone);
+  const target = nearZone === "projects" && story ? story : zone;
+  return <div className="hud">
+    <div className="toolbar">
+      <a href="#work">← Portfolio</a>
+      <select aria-label="Open a section" value="" onChange={e => {
+        const panel = [...ZONES, ...featured].find(p => p.id === e.target.value);
+        if (panel) openZone(panel.id);
+      }}>
+        <option value="" disabled>Jump to…</option>
+        <optgroup label="Sections">
+          {ZONES.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </optgroup>
+        <optgroup label="Demos">
+          {featured.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+        </optgroup>
+      </select>
+    </div>
+    <div className="prompt">
+      {target && <button className="primary" onClick={() => openZone(target.id)}>
+        Open {target.name} <kbd>E</kbd>
+      </button>}
+      <span>Tap a pillar or move with WASD / arrows</span>
+    </div>
+  </div>;
 }

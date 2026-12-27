@@ -1,73 +1,52 @@
-import { useEffect } from 'react';
-import { useStore } from '../store';
-import { ExperienceView } from '../overlays/ExperienceView';
-import { EducationView } from '../overlays/EducationView';
-import { SkillsView } from '../overlays/SkillsView';
-import { ProjectsView } from '../overlays/ProjectsView';
+import { useEffect, useRef } from "react";
+import { useStore } from "../store";
+import { featured, github } from "../data/projects";
+import { profile } from "../data/profile";
+import { ZONES } from "../game/zones";
+import { ExperienceView } from "../overlays/ExperienceView";
+import { EducationView } from "../overlays/EducationView";
+import { SkillsView } from "../overlays/SkillsView";
+import { CaseStudy, ProjectsView } from "../overlays/ProjectsView";
 
-const ZONE_LABEL: Record<string, string> = {
-  experience: 'Experience',
-  education: 'Education',
-  skills: 'Skills',
-  projects: 'Projects',
-};
-
-const ZONE_COLOR: Record<string, string> = {
-  experience: '#f59e0b',
-  education: '#6366f1',
-  skills: '#10b981',
-  projects: '#ec4899',
-};
-
-export function ZoneOverlay() {
-  const activeZone = useStore((s) => s.activeZone);
-  const isOverlayOpen = useStore((s) => s.isOverlayOpen);
-  const closeOverlay = useStore((s) => s.closeOverlay);
-
-  useEffect(() => {
-    if (!isOverlayOpen) return;
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeOverlay();
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [isOverlayOpen, closeOverlay]);
-
-  if (!isOverlayOpen || !activeZone) return null;
-
+export function Contact() {
   return (
-    <div
-      className="overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${ZONE_LABEL[activeZone]} section`}
-      onClick={closeOverlay}
-    >
-      <div
-        className="overlay-card"
-        onClick={(e) => e.stopPropagation()}
-        style={{ '--zone-color': ZONE_COLOR[activeZone] } as React.CSSProperties}
-      >
-        <div className="overlay-header">
-          <span className="overlay-zone-tag" style={{ color: ZONE_COLOR[activeZone] }}>
-            {ZONE_LABEL[activeZone]}
-          </span>
-          <button
-            className="overlay-close"
-            onClick={closeOverlay}
-            aria-label="Close overlay"
-          >
-            ✕
-          </button>
-        </div>
-
-        {activeZone === 'experience' && <ExperienceView />}
-        {activeZone === 'education' && <EducationView />}
-        {activeZone === 'skills' && <SkillsView />}
-        {activeZone === 'projects' && <ProjectsView />}
-
-        <p className="overlay-esc-hint">Press ESC or click outside to close</p>
+    <section>
+      <h2>Contact</h2>
+      <div className="links">
+        <span>{profile.location}</span>
+        <a href={"mailto:" + profile.email}>{profile.email}</a>
+        <a href={github}>github.com/thypirate ↗</a>
       </div>
-    </div>
+    </section>
   );
+}
+
+export function ZoneOverlay({close}: {close: () => void}) {
+  const id = useStore(s => s.activeZone);
+  const ref = useRef<HTMLDialogElement>(null);
+  const story = featured.find(p => p.id === id);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog || !id) return;
+    const previous = document.activeElement;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+    return () => {
+      dialog.close();
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus({preventScroll: true});
+    };
+  }, [id]);
+  if (!id) return null;
+  return <dialog ref={ref} aria-label={story?.name ?? ZONES.find(z => z.id === id)?.name}
+    onCancel={e => { e.preventDefault(); close(); }}
+    onClick={e => { if (e.target === e.currentTarget) close(); }}>
+    <div className="sheet">
+      <button className="close" aria-label="Close" onClick={close}>×</button>
+      {story && <CaseStudy key={id} story={story}/>}
+      {id === "projects" && <ProjectsView inGame/>}
+      {id === "experience" && <ExperienceView/>}
+      {id === "education" && <EducationView/>}
+      {id === "skills" && <SkillsView/>}
+    </div>
+  </dialog>;
 }

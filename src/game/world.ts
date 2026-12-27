@@ -1,10 +1,20 @@
 import * as PIXI from "pixi.js";
-import { ZONES, HUB, WORLD_WIDTH, WORLD_HEIGHT } from "./zones";
+import { ZONES, HUB, WORLD_WIDTH, WORLD_HEIGHT, centre } from "./zones";
 
-export function buildWorld(container: PIXI.Container) {
-  drawGround(container);
+// Rasterise the original geometry on a 4-unit grid. Text stays at display resolution.
+export function buildWorld(container: PIXI.Container, compact: boolean) {
+  const shapes = new PIXI.Container();
+  const texture = PIXI.RenderTexture.create({
+    width: WORLD_WIDTH,
+    height: WORLD_HEIGHT,
+    resolution: 0.25,
+    scaleMode: PIXI.SCALE_MODES.NEAREST,
+  });
+  container.addChild(new PIXI.Sprite(texture));
+  drawGround(shapes);
   drawHub(container);
-  drawZones(container);
+  drawZones(container, shapes, compact);
+  return { shapes, texture };
 }
 
 // ── Ground ─────────────────────────────────────────────────────────────────
@@ -13,7 +23,7 @@ function drawGround(c: PIXI.Container) {
   const g = new PIXI.Graphics();
 
   // Base grass fill
-  g.beginFill("1e3a0e", 1);
+  g.beginFill("#1e3a0e", 1);
   g.drawRect(0, 0, WORLD_WIDTH, WORLD_HEIGHT);
   g.endFill();
 
@@ -43,36 +53,26 @@ function lcg(seed: number) {
 // ── Hub ────────────────────────────────────────────────────────────────────
 
 function drawHub(c: PIXI.Container) {
-  const g = new PIXI.Graphics();
-  g.beginFill(0x1e2146);
-  g.drawRoundedRect(HUB.x, HUB.y, HUB.w, HUB.h, 14);
-  g.endFill();
-
-  g.lineStyle(2, "#06b6d4", 0.35);
-  g.drawRoundedRect(HUB.x, HUB.y, HUB.w, HUB.h, 14);
-  g.lineStyle(0);
-  //c.addChild(g);
-
   const label = new PIXI.Text(
     "Hello there, my name is",
     new PIXI.TextStyle({
       fontFamily: "monospace",
-      fontSize: 13,
+      fontSize: 15,
       fill: "#eee",
       letterSpacing: 3,
     }),
   );
-  label.alpha = 0.45;
+  label.alpha = 0.9;
   label.anchor.set(0.5);
-  label.position.set(HUB.x + HUB.w / 2, HUB.y + HUB.h / 2 - 16);
+  label.position.set(HUB.x + HUB.w / 2, HUB.y + HUB.h / 2 - 22);
   c.addChild(label);
 
   const name = new PIXI.Text(
     "Ricardo Barros",
     new PIXI.TextStyle({
       fontFamily: "monospace",
-      fontSize: 15,
-      fill: "#eee",
+      fontSize: 24,
+      fill: "#fff",
       fontWeight: "bold",
     }),
   );
@@ -88,49 +88,23 @@ function drawHub(c: PIXI.Container) {
   name.anchor.set(0.5);
   name.position.set(HUB.x + HUB.w / 2, HUB.y + HUB.h / 2 + 8);
   profession.anchor.set(0.5);
-  profession.position.set(HUB.x + HUB.w / 2, HUB.y + HUB.h / 2 + 28);
+  profession.position.set(HUB.x + HUB.w / 2, HUB.y + HUB.h / 2 + 34);
   c.addChild(name);
   c.addChild(profession);
 }
 
 // ── Zones ──────────────────────────────────────────────────────────────────
 
-function drawZones(c: PIXI.Container) {
+function drawZones(c: PIXI.Container, shapes: PIXI.Container, compact: boolean) {
   for (const zone of ZONES) {
-    const g = new PIXI.Graphics();
-
-    // filled bg
-    g.beginFill(zone.color, 0.07);
-    g.drawRoundedRect(zone.x, zone.y, zone.width, zone.height, 18);
-    g.endFill();
-
-    // outer glow border
-    g.lineStyle(5, zone.color, 0.55);
-    g.drawRoundedRect(zone.x, zone.y, zone.width, zone.height, 18);
-
-    // inner accent line
-    g.lineStyle(1, zone.color, 0.2);
-    g.drawRoundedRect(
-      zone.x + 6,
-      zone.y + 6,
-      zone.width - 12,
-      zone.height - 12,
-      14,
-    );
-    g.lineStyle(0);
-
-    //c.addChild(g);
-
-    const cx = zone.x + zone.width / 2;
-    const cy = zone.y + zone.height / 2;
-
+    const {x: cx, y: cy} = centre(zone, compact);
     const title = new PIXI.Text(
       zone.name.toUpperCase(),
       new PIXI.TextStyle({
         fontFamily: "monospace",
-        fontSize: 20,
+        fontSize: compact ? 17 : 20,
         fill: zone.color,
-        letterSpacing: 5,
+        letterSpacing: compact ? 2 : 5,
         fontWeight: "bold",
       }),
     );
@@ -139,10 +113,10 @@ function drawZones(c: PIXI.Container) {
     c.addChild(title);
 
     const hint = new PIXI.Text(
-      "Press E to explore",
+      "Tap or press E",
       new PIXI.TextStyle({
         fontFamily: "monospace",
-        fontSize: 12,
+        fontSize: 14,
         fill: "#fff",
         letterSpacing: 1,
       }),
@@ -152,7 +126,7 @@ function drawZones(c: PIXI.Container) {
     c.addChild(hint);
 
     // Single pillar in the center of the zone
-    drawIsoPillar(c, cx, cy, zone.color);
+    drawIsoPillar(shapes, cx, cy, zone.color);
   }
 }
 

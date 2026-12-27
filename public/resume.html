@@ -5,99 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ricardo Barros — Résumé</title>
 <style>
-  body { font: 10.5pt/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color: #111; max-width: 780px; margin: 24px auto; padding: 0 16px; }
-  h1 { font-size: 20pt; margin: 0; }
-  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid #999; padding-bottom: 2px; margin: 18px 0 8px; }
-  h3 { font-size: 10.5pt; margin: 0; }
-  p { margin: 2px 0 0; }
-  a { color: #0a4fa3; }
-  .contact, .meta, .tech { color: #444; }
+  body { font: 11pt/1.45 system-ui, sans-serif; color: #172f36; max-width: 780px; margin: 24px auto; padding: 0 16px; }
+  h1, h3, ul { margin: 0; }
+  h1 { font-size: 21pt; line-height: 1.15; }
+  h2 { font-size: 11pt; text-transform: uppercase; letter-spacing: .07em; color: #00645d; border-bottom: 1px solid #aac3bf; padding-bottom: 3px; margin: 18px 0 9px; break-after: avoid; }
+  h3 { font-size: 11pt; }
+  p { margin: 3px 0; }
+  a { color: #005562; text-underline-offset: 2px; }
+  .meta, .tech { color: #42565a; }
   .tech { font-size: 9.5pt; }
-  .entry { margin-bottom: 10px; break-inside: avoid; }
-  .row { display: flex; justify-content: space-between; gap: 12px; }
-  ul { margin: 0; padding-left: 18px; }
-  @page { margin: 14mm; }
-  @media print { body { margin: 0; padding: 0; } }
+  .entry { margin-bottom: 13px; break-inside: avoid; }
+  .row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 10px; }
+  ul { padding-left: 18px; }
+  .skills { padding: 0; list-style: none; }
+  .skills li { margin-bottom: 3px; }
+  .project h3 { display: inline; }
+  .project .tech { overflow-wrap: anywhere; }
+  @page { size: A4; margin: 14mm 15mm; }
+  @media print {
+    body { margin: 0; padding: 0; font: 10pt/1.32 Arial, sans-serif; }
+    h2 { margin: 13px 0 7px; }
+    .entry { margin-bottom: 10px; }
+    .tech { font-size: 9pt; }
+    .entry li { margin-bottom: 2px; }
+    .project { margin-bottom: 7px; }
+    .project p { margin: 1px 0; }
+    #education { break-before: page; margin-top: 0; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Ricardo Barros</h1>
-  <p>Software Developer — 5+ years building reliable, high-performance web applications.</p>
-  <p class="contact"><a href="https://thypirate.github.io/my-resume/">Interactive résumé</a> · <a href="https://github.com/thypirate">github.com/thypirate</a></p>
+  <p><strong>Full-stack software engineer</strong> · Lisbon, Portugal</p>
+  <p><a href="mailto:ricardomiguel350@gmail.com">ricardomiguel350@gmail.com</a> · <a href="https://github.com/thypirate">github.com/thypirate</a> · <a href="https://thypirate.github.io/my-resume/">Interactive résumé</a></p>
+  <p>I build web applications and APIs for open data projects.</p>
 </header>
+<h2>Work experience</h2>
+<article class="entry">
+  <div class="row"><h3>Lead Developer / Full-Stack Developer — NiW IT Services and Consulting</h3><strong>2023 – 2026</strong></div>
+<p class="meta">Vila Nova de Gaia, Porto, Portugal</p>
+  <ul><li>Reviewed and implemented architecture changes for Ficha de Gestão 2.0, an automotive configurator at NiW IT, part of the Salvador Caetano Group. The system uses Nuxt 3, a NestJS API gateway and a Spring Boot backend.</li><li>Built websites for international clients including BYD and maintained legacy applications.</li><li>Supervised an intern and onboarded new developers.</li></ul>
+  <p class="tech">Nuxt 2 and 3, Vue 2 and 3, NestJS, Node.js, TypeScript, JavaScript, PHP, WordPress, HTML, Sass, Tailwind CSS, REST APIs, SQL, NoSQL, MongoDB, SQL Server, GitLab, GitHub</p>
+</article>
+<article class="entry">
+  <div class="row"><h3>Full-Stack Developer — JamHUB Solutions</h3><strong>2021 – 2022</strong></div>
+<p class="meta">Lisbon, Portugal (remote)</p>
+  <ul><li>Served as the primary React developer and migrated several projects from vanilla JavaScript to TypeScript and React.</li><li>Contributed to INEM’s CAPIC application for managing incidents and records.</li><li>Helped build a CMS for the Polytechnic Institute of Santarém and an online services portal for Mafra Municipal Council.</li></ul>
+  <p class="tech">React, TypeScript, JavaScript, Java, Spring Boot, JSP, MySQL, SQL, REST APIs, HTML, CSS, jQuery, Gulp, GitLab</p>
+</article>
+<article class="entry">
+  <div class="row"><h3>Information Systems Assistant — Unitel T+</h3><strong>2018 – 2019</strong></div>
+<p class="meta">Praia, Cabo Verde</p>
+  <ul><li>Wrote test plans and automated test cases for an in-house CRM used nationwide.</li><li>Performed manual functional, regression, security and stress tests.</li></ul>
+  <p class="tech">C#, .NET, ASP.NET, Selenium, SpecFlow, Node.js, Gulp, GitHub, Oracle Database, SQL Server, HTML, CSS</p>
+</article>
+<article class="entry">
+  <div class="row"><h3>Intern — Prime Consulting</h3><strong>2016 – 2017</strong></div>
+<p class="meta">Praia, Cabo Verde</p>
+  <ul><li>Built hotel websites and maintained their page layouts.</li></ul>
+  <p class="tech">HTML, CSS, jQuery, Gulp, CoffeeScript, Bootstrap 3, PHP</p>
+</article>
+<article class="entry">
+  <div class="row"><h3>Software Developer — Freelance</h3><strong>2015 – 2023</strong></div>
 
-<h2>Experience</h2>
-<div class="entry">
-  <div class="row"><h3>Lead Developer &amp; Front End Developer — NiW IT Services and Consulting — Portugal</h3><span class="meta">2023 – Present</span></div>
-  <p>Responsible for international project technical overview and architecture design. Led website development and optimization, managed project support and REST integrations.</p>
-  <p class="tech">Nuxt 3, Vue.js, TypeScript, Sass, NestJS, GitHub, GitLab</p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Full Stack Developer — Jamhubsolutions — Portugal</h3><span class="meta">2021 – 2022</span></div>
-  <p>Maintained and optimized legacy web platform end-to-end. Handled front-end UI modernization alongside back-end Java/Spring services and REST integrations.</p>
-  <p class="tech">jQuery, JSP, Java, Spring Boot, MySQL, GulpJS, ReactJS, GitLab</p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Information Systems Assistant — Unitel T+ — Cabo Verde</h3><span class="meta">2018 – 2019</span></div>
-  <p>Responsible for test planning and execution across manual and automated test suites. Developed internal tooling to support QA workflows.</p>
-  <p class="tech">Selenium, C#, SpecFlow</p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Intern — Prime Consulting — Cabo Verde</h3><span class="meta">2016 – 2017</span></div>
-  <p>Designed layouts and developed websites for client projects, maintaining and extending existing codebases.</p>
-  <p class="tech">HTML, CSS, JavaScript, jQuery, GulpJS, CoffeeScript, Bootstrap 3, PHP</p>
-</div>
+  <ul><li>Built and maintained a back-office CMS for the Order of Engineers of Cabo Verde and an independent news website using PHP, JavaScript, Drupal and Joomla.</li><li>Built an Electron desktop app for an automotive workshop, using SQLite to store employee hours and manage jobs locally.</li><li>Developed an esports event platform with an admin interface and a website for a children’s swimming pool park.</li><li>Prototyped an Android e-commerce app with React Native.</li><li>Administered Linux servers, Nginx, Apache and MySQL. Managed requirements, deployment, troubleshooting and ongoing client support independently.</li></ul>
+  <p class="tech">PHP, JavaScript, HTML, CSS, jQuery, Electron, React Native, SQLite, MySQL, Drupal, Joomla, Linux, Nginx, Apache, Gulp, CoffeeScript, Bootstrap, Foundation</p>
+</article>
 
-<h2>Projects</h2>
-<div class="entry">
-  <h3>Cabo Verde Biodiversity API</h3>
-  <p>An open API aggregating biodiversity data for Cabo Verde: GBIF, iNaturalist, Wikipedia and protected-area data merged with national legal lists and NGO reports extracted from PDFs, every figure traceable to its source. Redis read-through cache with stale-if-error fallback, graceful degradation when upstreams fail, rate limiting, HATEOAS links.</p>
-  <p class="tech">Python, FastAPI, Redis, Docker, Railway · <a href="https://nosbiodiv.cv/docs">nosbiodiv.cv/docs</a> · <a href="https://github.com/thypirate/biodiv-cv">github.com/thypirate/biodiv-cv</a></p>
-</div>
-<div class="entry">
-  <h3>Tech Cases</h3>
-  <p>A timeline of legal cases against big tech companies, mostly over privacy, with sources for every case. A Turborepo monorepo: a Hono + SQLite API and a Next.js + Tailwind site, each deployed as its own Docker service.</p>
-  <p class="tech">TypeScript, Next.js, Hono, SQLite, Tailwind, Turborepo · <a href="https://web-production-cf11e.up.railway.app/">web-production-cf11e.up.railway.app</a> · <a href="https://github.com/thypirate/tech-cases">github.com/thypirate/tech-cases</a></p>
-</div>
-<div class="entry">
-  <h3>Interactive Resume</h3>
-  <p>This site! A top-down hub world built with React, PixiJS and TypeScript where each zone reveals a section of the portfolio.</p>
-  <p class="tech">React, PixiJS, TypeScript · <a href="https://thypirate.github.io/my-resume/">thypirate.github.io/my-resume</a> · <a href="https://github.com/thypirate/my-resume">github.com/thypirate/my-resume</a></p>
-</div>
-<div class="entry">
-  <h3>Europe Recycling</h3>
-  <p>An interactive 3D globe visualising municipal waste recycling rates across Europe, built with React, Three.js and react-globe.gl.</p>
-  <p class="tech">React, Three.js, react-globe.gl · <a href="https://github.com/thypirate/europe-recycling">github.com/thypirate/europe-recycling</a></p>
-</div>
-<div class="entry">
-  <h3>Mr. White VScode Extension</h3>
-  <p>A social deduction game in vscode.</p>
-  <p class="tech">React, TypeScript · <a href="https://github.com/thypirate/vsmrwhite">github.com/thypirate/vsmrwhite</a></p>
-</div>
-<div class="entry">
-  <h3>Red Clusters Detector</h3>
-  <p>A Python script that detects red clusters in images using OpenCV and NumPy.</p>
-  <p class="tech">Python, OpenCV, NumPy · <a href="https://github.com/thypirate/red-clusters-detector">github.com/thypirate/red-clusters-detector</a></p>
-</div>
+<h2>Interests</h2>
+<p>Guitar · Bonsai · Photography · Self-hosting · Video games · Reading</p>
 
-<h2>Education</h2>
-<div class="entry">
-  <div class="row"><h3>Master in Software Engineering — Instituto Superior de Engenharia do Porto</h3><span class="meta">2019 – 2024</span></div>
-  <p class="meta">Portugal</p>
-</div>
-<div class="entry">
-  <div class="row"><h3>Degree in Systems and Computer Engineering — Universidade Jean Piaget</h3><span class="meta">2012 – 2016</span></div>
-  <p class="meta">Cabo Verde</p>
-</div>
+<h2 id="education">Education</h2>
+<article class="entry">
+  <div class="row"><h3>Master’s in Software Engineering</h3><strong>2019</strong></div>
+  <p class="meta">Instituto Superior de Engenharia do Porto · Porto, Portugal</p>
+</article>
+<article class="entry">
+  <div class="row"><h3>Degree in Systems and Computer Engineering</h3><strong>2012</strong></div>
+  <p class="meta">Universidade Jean Piaget · Praia, Cabo Verde</p>
+</article>
 
 <h2>Skills</h2>
-<ul>
-  <li><strong>Frontend:</strong> HTML, CSS, JavaScript, TypeScript, React, Next.js, Vue.js, Nuxt, Sass, Tailwind</li>
-  <li><strong>Backend:</strong> Node.js, NestJS, Express.js, Java, Spring Boot, .NET, PHP</li>
-  <li><strong>Databases:</strong> SQL, NoSQL, MySQL</li>
-  <li><strong>DevOps &amp; Tools:</strong> Git, Docker, Linux, Apache, NGINX, GitHub, GitLab</li>
-  <li><strong>Languages:</strong> Portuguese (Fluent), English (Fluent), Spanish (B1), French (A2)</li>
+<ul class="skills">
+  <li><strong>Programming languages</strong> · TypeScript, JavaScript, Java, PHP</li>
+  <li><strong>Additional languages</strong> · C, Python, C#, Ruby</li>
+  <li><strong>Frontend</strong> · Vue.js, Nuxt, React, Three.js, PixiJS, HTML, CSS, Sass, Tailwind CSS</li>
+  <li><strong>Backend and APIs</strong> · Node.js, NestJS, Express, FastAPI, WebSockets, Spring Boot, ASP.NET, REST API design, Caching strategies</li>
+  <li><strong>Databases</strong> · SQL, SQL Server, MySQL, Oracle Database, MongoDB, SQLite, Redis</li>
+  <li><strong>Architecture and modelling</strong> · Software architecture, UML, BPMN</li>
+  <li><strong>Testing</strong> · Test planning, Test automation, Selenium, SpecFlow, Functional testing, Regression testing</li>
+  <li><strong>Infrastructure and tools</strong> · Docker, Linux cloud hosting, GitHub, GitLab, Hardware and software troubleshooting, HTTP, TCP/IP, Networking</li>
+  <li><strong>Systems and tooling</strong> · Static recompilation, PSXRecomp, CMake, GitHub Actions</li>
+  <li><strong>AI fundamentals</strong> · Retrieval-augmented generation (RAG), LangChain, Agent Skills</li>
+  <li><strong>Delivery and collaboration</strong> · Agile software development, Jira, Confluence</li>
+  <li><strong>Productivity</strong> · Microsoft Office (Word, Excel, PowerPoint)</li>
 </ul>
+
+<h2>Selected projects</h2>
+<article class="entry project">
+  <h3>Nôs Biodiv</h3>
+  <span class="tech">· FastAPI, SQLite, Redis, Python · <a href="https://nosbiodiv.cv/?q=Asparagus%20squarrosus">Find this species</a> · <a href="https://nosbiodiv.cv/docs">API docs</a> · <a href="https://github.com/thypirate/biodiv-cv">Code</a></span>
+  <p>I built an API that links GBIF and iNaturalist observations to Cabo Verde’s laws, research and monitoring reports.</p>
+</article>
+<article class="entry project">
+  <h3>Europe Recycling</h3>
+  <span class="tech">· React, Three.js, TypeScript · <a href="https://thypirate.github.io/europe-recycling/">Explore the globe</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/cei_wm011/default/table?lang=en">Eurostat data</a> · <a href="https://github.com/thypirate/europe-recycling">Code</a></span>
+  <p>My 3D globe covers 31 countries and maps the 40 largest cross-border waste flows reported for 2024.</p>
+</article>
+<article class="entry project">
+  <h3>Mr. White</h3>
+  <span class="tech">· TypeScript, React, WebSockets, MongoDB · <a href="https://marketplace.visualstudio.com/items?itemName=guypirate.mr-white">Marketplace</a> · <a href="https://github.com/thypirate/vsmrwhite">Code</a></span>
+  <p>I published a VS Code game that synchronises multiplayer votes over WebSockets using Express.</p>
+</article>
+<article class="entry project">
+  <h3>PlayStation to PC</h3>
+  <span class="tech">· C, CMake, PSXRecomp · <a href="https://github.com/thypirate/syphon-filter-1-recomp">Syphon Filter</a> · <a href="https://github.com/thypirate/syphon-filter-2-recomp">Syphon Filter 2</a> · <a href="https://github.com/thypirate/syphon-filter-3-recomp">Syphon Filter 3</a> · <a href="https://github.com/thypirate/porsche-challenge-recomp">Porsche Challenge</a> · <a href="https://github.com/thypirate/circuit-breakers-recomp">Circuit Breakers</a> · <a href="https://github.com/thypirate/psx-port-common">Shared tools</a></span>
+  <p>I ported five PlayStation games to PC with PSXRecomp and shared build tools and graphics presets.</p>
+</article>
+<article class="entry project">
+  <h3>PSX Recomp Skills</h3>
+  <span class="tech">· Python, Agent Skills, GitHub Actions · <a href="https://github.com/thypirate/psx-recomp-skills">Code</a> · <a href="https://github.com/thypirate/psx-recomp-skills/blob/main/EVALS.md">Evaluations</a></span>
+  <p>I documented the porting workflow in three agent skills and wrote Python tools to test builds.</p>
+</article>
+<article class="entry project">
+  <h3>Interactive résumé</h3>
+  <span class="tech">· React, PixiJS, TypeScript, Zustand · <a href="https://thypirate.github.io/my-resume/">Explore</a> · <a href="https://github.com/thypirate/my-resume">Code</a></span>
+  <p>I built a browser game that shares its content with the HTML and PDF versions of my CV.</p>
+</article>
+<article class="entry project">
+  <h3>Simple RAG</h3>
+  <span class="tech">· Python, LangChain, Jupyter · <a href="https://github.com/thypirate/simple-rag">Code</a></span>
+  <p>I prototyped retrieval-augmented generation in Python using LangChain and OpenAI.</p>
+</article>
+<article class="entry project">
+  <h3>Red Clusters Detector</h3>
+  <span class="tech">· Python, OpenCV, NumPy · <a href="https://github.com/thypirate/red-clusters-detector">Code</a></span>
+  <p>A Python tool for finding clusters of red pixels in images.</p>
+</article>
+
 </body>
 </html>
