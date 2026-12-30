@@ -23,6 +23,18 @@ export const featured = [
     ],
   },
   {
+    id: "dataspace",
+    name: "Mini Dataspace",
+    question: "Who may see where turtles nest?",
+    description: "I directed the build of a small dataspace, where organisations agree on terms by machine before any data moves. It follows up my master’s thesis.",
+    decision: "The connector checks the contract and its terms on every read, not only when both sides agree. Once the end date passes, the next read is refused. It can’t control copies that were already downloaded. This is a learning project based on the Dataspace Protocol, not a certified connector.",
+    tech: ["Python", "FastAPI", "SQLite"],
+    links: [
+      ["How it works", github + "/mini-dataspace#how-it-works"],
+      ["Code", github + "/mini-dataspace"],
+    ],
+  },
+  {
     id: "recycling",
     name: "Europe Recycling",
     question: "How do two countries compare?",

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { rates, difference } from "../src/data/comparison.ts";
+import { access, members, datasets, dates } from "../src/data/access.ts";
 import { projects, featured } from "../src/data/projects.ts";
 import { profile } from "../src/data/profile.ts";
 import { education } from "../src/data/education.ts";
@@ -15,6 +16,17 @@ test("compare like years, retaining zero and excluding missing values", () => {
   assert.equal(difference({...pt,rate:0}, es), "42.5");
   assert.equal(difference({...pt,year:2023}, es), null);
   assert.equal(difference(pt, {...es,rate:null}), null);
+});
+
+test("the dataspace demo refuses only what the terms refuse", () => {
+  const refused = [];
+  for (const m of members) for (const d of datasets) for (const t of dates)
+    if (!access(m, d, t).allowed) refused.push([m, d, t]);
+  assert.deepEqual(refused, [
+    ["University", "Nest locations", "After 1 January 2030"],
+    ["Tour company", "Nest locations", "Today"],
+    ["Tour company", "Nest locations", "After 1 January 2030"],
+  ]);
 });
 
 test("all four original pillars are reachable and solid", () => {
@@ -41,7 +53,7 @@ test("all four original pillars are reachable and solid", () => {
   }
   assert.equal(nearby(600,500),null);
   assert.equal(canWalk(0,0),false);
-  assert.equal(new Set(featured.map(p => p.id)).size,3);
+  assert.equal(new Set(featured.map(p => p.id)).size,4);
 });
 
 test("static CV and landing page remain usable without a renderer", () => {

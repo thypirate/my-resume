@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { featured, systems, more, github, type Project, type Story } from "../data/projects";
 import { rates, difference } from "../data/comparison";
+import { access, members, datasets, dates } from "../data/access";
 import { useStore } from "../store";
 
 function Records() {
@@ -51,6 +52,23 @@ function Vote() {
   </section>;
 }
 
+function Access() {
+  const [pick, choose] = useState<string[]>([members[0], datasets[1], dates[0]]);
+  const result = access(pick[0], pick[1], pick[2]);
+  return <section className="demo">
+    <h3>Ask for the data</h3>
+    {[members, datasets, dates].map((options, i) =>
+      <div key={i} className="choices" aria-label={["Who asks", "Which data", "When"][i]} role="group">
+        {options.map(option => <button key={option} aria-pressed={pick[i] === option}
+          onClick={() => choose(pick.map((v, j) => i === j ? option : v))}>{option}</button>)}
+      </div>)}
+    <p role="status"><b>{result.allowed ? "Access granted" : "Access refused"}</b><br/>{result.reason}</p>
+    <small>Simplified · same terms as the Python demo · invented locations</small>
+  </section>;
+}
+
+const demos = { biodiv: Records, dataspace: Access, recycling: Comparison, white: Vote };
+
 function Links({project}: {project: Project}) {
   if (!project.links.length) return null;
   return <div className="links">{project.links.map(([label, url]) =>
@@ -59,11 +77,12 @@ function Links({project}: {project: Project}) {
 
 export function CaseStudy({story}: {story: Story}) {
   const [copy, setCopy] = useState("Copy link");
+  const Demo = demos[story.id];
   return <>
     <p className="eyebrow">{story.name}</p>
     <h2>{story.question}</h2>
     <p>{story.description}</p>
-    {story.id === "biodiv" ? <Records/> : story.id === "recycling" ? <Comparison/> : <Vote/>}
+    <Demo/>
     <h3>Engineering decision</h3>
     <p>{story.decision}</p>
     <Links project={story}/>
