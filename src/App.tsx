@@ -39,7 +39,6 @@ function Portfolio() {
 export default function App() {
   const [route, setRoute] = useState(location.hash);
   const [compact, setCompact] = useState(() => matchMedia("(max-width: 739px)").matches);
-  const [attempt, retry] = useState(0);
   const host = useRef<HTMLDivElement>(null);
   const mode = useStore(s => s.mode);
   const playing = mode === "playing";
@@ -78,21 +77,22 @@ export default function App() {
       destroy = undefined;
       cleanup?.();
     };
-    const fail = () => {
+    const fail = (reason: unknown) => {
       if (disposed) return;
+      console.error("Game unavailable:", reason);
       useStore.setState({mode: "failed", activeZone: null});
       stop();
     };
-    const timer = window.setTimeout(fail, 10000);
+    const timer = window.setTimeout(() => fail("not loaded after 10 seconds"), 10000);
     import("./components/GameCanvas").then(({mount}) => {
       if (disposed || !host.current) return;
-      destroy = mount(host.current, mappedStory, fail);
+      destroy = mount(host.current, mappedStory, () => fail("WebGL context lost"));
       window.clearTimeout(timer);
       useStore.setState({mode: "playing"});
 
     }).catch(fail);
     return stop;
-  }, [game, mappedStory, route, story, attempt, compact]);
+  }, [game, mappedStory, route, story, compact]);
 
   useEffect(() => {
     if (playing) host.current?.focus({preventScroll: true});
@@ -105,7 +105,8 @@ export default function App() {
       {playing && <HUD story={mappedStory}/>}
     </div>}
     {game && !playing && <div className="notice" role="status">
-      {mode === "failed" ? <>Game unavailable. <button onClick={() => retry(n => n + 1)}>Retry</button></> : "Loading game…"}
+      {/* PixiJS caches a failed WebGL check, so only a page reload can recover. */}
+      {mode === "failed" ? <>Game unavailable. <button onClick={() => location.reload()}>Retry</button></> : "Loading game…"}
       <a href="resume.html">Read résumé</a><a href="#home">Close</a>
     </div>}
     <ZoneOverlay close={() => {
